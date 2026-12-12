@@ -1,0 +1,13 @@
+{
+  "name": "sonorama",
+  "displayName": "Sonorama",
+  "description": "Turn a song into a timed cinematic story: synced lyrics, a scene per line, identical characters, director camera, exact cutting.",
+  "author": {
+    "name": "Ahmed Taboubi",
+    "url": "https://github.com/Btt1996"
+  },
+  "homepage": "https://github.com/Btt1996/sonorama",
+  "repository": "https://github.com/Btt1996/sonorama",
+  "license": "MIT",
+  "keywords": ["lyric-video", "music-video", "lrclib", "video-generation", "cinematic", "skill"]
+}

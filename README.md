@@ -102,23 +102,97 @@ the destination.
 
 ## Install
 
-Clone this repo, then point your agent at it:
+### Claude Code (recommended): plugin marketplace
+
+This repo is its own Claude Code plugin marketplace
+(`.claude-plugin/marketplace.json`), and the plugin is a single skill:
+`SKILL.md` at the plugin root, with its references, scripts and templates
+beside it. No clone needed. From your shell:
 
 ```bash
-git clone https://github.com/Btt1996/sonorama.git
+claude plugin marketplace add Btt1996/sonorama
+claude plugin install sonorama@sonorama-marketplace
 ```
 
-**Claude (Claude Code / Agent Skills)** — put it where skills live:
+Or from inside a Claude Code session:
+
+```
+/plugin marketplace add Btt1996/sonorama
+/plugin install sonorama@sonorama-marketplace
+```
+
+Verify with `claude plugin list` in your shell, or `/plugin` in a session.
+Then either just ask Claude to turn a song into a lyric video (the skill
+loads when the request matches), or invoke it directly. Plugin skills are
+namespaced, so the command is:
+
+```
+/sonorama:sonorama
+```
+
+Updates: `claude plugin update sonorama@sonorama-marketplace`. The plugin
+deliberately sets no fixed `version` in `plugin.json`, so a git-hosted
+install tracks the repository commits instead of staying pinned to an old
+release number.
+
+### Claude.ai and Claude Desktop: upload a skill ZIP
+
+Claude.ai does not install skills from a git clone. You upload a ZIP whose
+root is the skill folder itself, with `SKILL.md` inside it, not files loose
+at the ZIP root.
+
+```bash
+git clone --depth 1 https://github.com/Btt1996/sonorama.git
+zip -r sonorama.zip sonorama/SKILL.md sonorama/LICENSE sonorama/references sonorama/scripts sonorama/templates -x '*/__pycache__/*'
+```
+
+That produces `sonorama.zip` containing one `sonorama/` folder with the
+skill, references, scripts and templates. The repo tests, examples, plugin
+manifests and Muse descriptor are left out on purpose; the skill does not
+need them.
+
+Then, in Claude:
+
+1. Make sure code execution and file creation are on for your account or
+   organisation. Skills need it.
+2. Go to **Customize > Skills**, click **+**, then **Create skill**, then
+   **Upload a skill**. Menu labels can move; the destination is the Skills
+   page under Customize.
+3. Upload `sonorama.zip` and toggle Sonorama on.
+4. Ask Claude to turn a named song into a lyric video and confirm the skill
+   loads.
+
+Honest limit: uploading the skill gives Claude the workflow and scripts. It
+does not give Claude.ai a video generator, `ffmpeg`, or your local files.
+Full production needs an agent environment that has those, such as Claude
+Code on your machine.
+
+### Claude Code manual alternative: standalone skill folder
+
+If you do not want the marketplace, a standalone personal or project skill
+also works. Personal, for all your projects:
 
 ```bash
 git clone https://github.com/Btt1996/sonorama.git ~/.claude/skills/sonorama
+rm -rf ~/.claude/skills/sonorama/.claude-plugin
 ```
 
-`SKILL.md` at the repo root carries the standard `name`/`description`
-frontmatter, so it triggers on requests like "turn this song into a lyric
-video".
+Project only, from the repository root:
 
-**Muse** — clone into your custom skills folder:
+```bash
+git clone https://github.com/Btt1996/sonorama.git .claude/skills/sonorama
+rm -rf .claude/skills/sonorama/.claude-plugin
+```
+
+Removing `.claude-plugin/` in the copy matters: with the plugin manifest
+present, Claude Code can treat a folder under a skills directory as a
+plugin. Without it, this is a plain standalone skill and the command is
+`/sonorama`. You update this copy yourself with `git pull`; that is why the
+marketplace route above is the recommended one.
+
+### Muse
+
+Clone into your custom skills folder:
 
 ```bash
 git clone https://github.com/Btt1996/sonorama.git ~/workspace/custom-skills/sonorama
@@ -126,11 +200,13 @@ git clone https://github.com/Btt1996/sonorama.git ~/workspace/custom-skills/sono
 
 The included `skill.yaml` is the Muse descriptor.
 
-**Codex or any other agent** — clone anywhere and tell the agent to read
-`SKILL.md` and follow it. Everything the skill needs is in the repo:
-references, templates, scripts. The only external requirements are Python 3,
-`ffmpeg`, internet access for LRCLIB, and whatever image/video generator
-your agent already uses.
+### Codex or any other agent
+
+Clone anywhere and tell the agent to read `SKILL.md` and follow it, or place
+the folder wherever that agent discovers Agent Skills. Everything the skill
+needs is in the repo: references, templates, scripts. The only external
+requirements are Python 3, `ffmpeg`, internet access for LRCLIB, and
+whatever image/video generator your agent already uses.
 
 ## Scripts quickstart
 
@@ -169,6 +245,9 @@ on purpose — keep them out of your repos too.
 
 ```
 sonorama/
+  .claude-plugin/
+    plugin.json                   # Claude Code plugin manifest (single root skill)
+    marketplace.json              # this repo as its own plugin marketplace
   SKILL.md                        # the skill: binding workflow, gates, recovery
   skill.yaml                      # Muse descriptor
   references/

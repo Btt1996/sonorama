@@ -7,6 +7,24 @@ and the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added
+
+- Proper Claude installation. `.claude-plugin/plugin.json` and
+  `.claude-plugin/marketplace.json` make this repo its own Claude Code
+  plugin marketplace: `claude plugin marketplace add Btt1996/sonorama`,
+  then `claude plugin install sonorama@sonorama-marketplace`, invoked as
+  `/sonorama:sonorama`. The plugin is the single root `SKILL.md`, with no
+  `skills/` directory and no `skills` manifest key, per Anthropic's plugin
+  docs. No fixed plugin version, so git-hosted installs track commits.
+
+### Fixed
+
+- README install section. Clone-first framing replaced with the routes that
+  actually exist: Claude Code marketplace (recommended), Claude.ai and
+  Desktop skill ZIP upload with the skill folder as the ZIP root, standalone
+  personal/project skill as a labelled manual alternative, Muse, and
+  Codex or generic agents.
+
 ## [0.1.0] - 2026-12-12
 
 First release. Extracted and generalised from a real line-by-line cinematic

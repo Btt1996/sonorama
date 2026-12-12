@@ -1,0 +1,17 @@
+{
+  "name": "sonorama-marketplace",
+  "description": "Sonorama: turn a song into a timed cinematic story.",
+  "owner": {
+    "name": "Ahmed Taboubi",
+    "url": "https://github.com/Btt1996"
+  },
+  "plugins": [
+    {
+      "name": "sonorama",
+      "source": "./",
+      "description": "Turn a song into a timed cinematic story: synced lyrics, a scene per line, identical characters, director camera, exact cutting.",
+      "category": "media",
+      "tags": ["lyric-video", "music-video", "lrclib", "video-generation"]
+    }
+  ]
+}
