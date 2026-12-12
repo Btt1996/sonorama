@@ -1,0 +1,59 @@
+{
+  "project": "synthetic-paper-boat",
+  "song": "Paper Boat at Dawn (synthetic, original)",
+  "part_song_time": {
+    "end": 24.0,
+    "start": 3.0
+  },
+  "timing_source": "song.lrc in this folder",
+  "word_timing": "none",
+  "audio": "muted",
+  "fps": 25,
+  "width": 720,
+  "height": 1280,
+  "output": "out/paper-boat-muted.mp4",
+  "segments": [
+    {
+      "label": "intro",
+      "clip": "clips/take-a.mp4",
+      "source_start": 0.0,
+      "duration": 1.0
+    },
+    {
+      "label": "line01",
+      "clip": "clips/take-a.mp4",
+      "source_start": 1.0,
+      "duration": 3.2
+    },
+    {
+      "label": "line02",
+      "clip": "clips/take-a.mp4",
+      "source_start": 4.2,
+      "duration": 2.8
+    },
+    {
+      "label": "line03",
+      "clip": "clips/take-b.mp4",
+      "source_start": 0.0,
+      "duration": 3.6
+    },
+    {
+      "label": "line04",
+      "clip": "clips/take-b.mp4",
+      "source_start": 3.6,
+      "duration": 3.4
+    },
+    {
+      "label": "line05a",
+      "clip": "clips/take-c.mp4",
+      "source_start": 0.0,
+      "duration": 3.4
+    },
+    {
+      "label": "line05b-outro",
+      "clip": "clips/take-c.mp4",
+      "source_start": 3.4,
+      "duration": 3.6
+    }
+  ]
+}

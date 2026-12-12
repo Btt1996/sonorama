@@ -1,0 +1,48 @@
+# Lyrics and audio never enter the repo.
+# Fetched lyrics are copyrighted text; they stay in local project folders.
+*.lrc
+# The one exception: the synthetic example, original lyrics invented for this repo.
+!examples/**/*.lrc
+lyrics/
+*.mp3
+*.wav
+*.flac
+*.m4a
+*.ogg
+*.opus
+
+# Project work: songs are built outside the skill repo, but if one lands
+# here anyway, none of it is committed.
+project/
+projects/
+output/
+clips/
+stills/
+qc/
+*.mp4
+*.mov
+*.webm
+*.mkv
+
+# Secrets and local config
+.env
+.env.*
+*.key
+*.pem
+credentials*
+*secret*
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# OS and editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*~

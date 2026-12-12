@@ -1,0 +1,5 @@
+name: sonorama
+title: Sonorama — turn a song into a timed cinematic story
+description: Turn a song or a chosen section of one into a lyric-synced cinematic video, one directed scene per line cut to the exact line timings, with locked characters and places, priced generation, and mandatory visual QC.
+category: Media and video
+include_in_prompt: false

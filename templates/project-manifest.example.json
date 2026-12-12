@@ -1,0 +1,47 @@
+{
+  "project": "example-song-film",
+  "song": "Example Title — Example Artist",
+  "part_song_time": {
+    "end": 61.98,
+    "start": 50.0
+  },
+  "timing_source": "LRCLIB synced lyrics, record id noted in intake.md",
+  "word_timing": "none",
+  "audio": "muted",
+  "fps": 24,
+  "width": 720,
+  "height": 1280,
+  "output": "out/example-part1-muted.mp4",
+  "segments": [
+    {
+      "label": "intro",
+      "clip": "clips/take-a.mp4",
+      "source_start": 0.0,
+      "duration": 1.3
+    },
+    {
+      "label": "line01",
+      "clip": "clips/take-a.mp4",
+      "source_start": 1.3,
+      "duration": 2.84
+    },
+    {
+      "label": "line02",
+      "clip": "clips/take-a.mp4",
+      "source_start": 4.14,
+      "duration": 2.02
+    },
+    {
+      "label": "line03",
+      "clip": "clips/take-b.mp4",
+      "source_start": 0.5,
+      "duration": 3.4
+    },
+    {
+      "label": "line04",
+      "clip": "clips/take-c.mp4",
+      "source_start": 0.0,
+      "duration": 2.42
+    }
+  ]
+}
